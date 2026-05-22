@@ -1,0 +1,7 @@
+*.db
+__pycache__/
+*.pyc
+.env
+static/uploads/*
+!static/uploads/.gitkeep
+.pytest_cache/

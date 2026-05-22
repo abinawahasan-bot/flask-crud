@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh; display: flex; align-items: center;
+            justify-content: center; padding: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(20px);
+            border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px; width: 100%; max-width: 420px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .card h1 { color: #fff; font-size: 28px; margin-bottom: 8px; text-align: center; }
+        .card h1 i { color: #00d2ff; }
+        .card p.subtitle { color: #a0a0d0; text-align: center; margin-bottom: 30px; font-size: 14px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block; color: #a0a0d0; font-size: 12px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+        }
+        .form-group label i { margin-right: 6px; }
+        .form-group input {
+            width: 100%; padding: 14px 16px;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px; color: #fff; font-size: 15px; transition: all 0.3s;
+        }
+        .form-group input:focus {
+            outline: none; border-color: #00d2ff;
+            box-shadow: 0 0 0 3px rgba(0,210,255,0.2);
+        }
+        .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+        .btn {
+            width: 100%; padding: 14px; border: none; border-radius: 12px;
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; text-align: center;
+            background: linear-gradient(135deg, #0984e3, #74b9ff);
+            color: white; box-shadow: 0 4px 15px rgba(116,185,255,0.4);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(116,185,255,0.6); }
+        .btn i { margin-right: 8px; }
+        .flash {
+            padding: 12px 16px; border-radius: 12px; margin-bottom: 20px;
+            font-size: 14px; text-align: center;
+        }
+        .flash.error { background: rgba(255,118,117,0.15); color: #ff7675; border: 1px solid rgba(255,118,117,0.3); }
+        .flash.success { background: rgba(0,184,148,0.15); color: #00b894; border: 1px solid rgba(0,184,148,0.3); }
+        .link { text-align: center; margin-top: 20px; color: #a0a0d0; font-size: 14px; }
+        .link a { color: #74b9ff; text-decoration: none; font-weight: 600; }
+        .link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1><i class="fas fa-user-plus"></i></h1>
+        <p class="subtitle">Create a new account</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Username</label>
+                <input type="text" name="username" placeholder="Choose a username" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" name="password" placeholder="Choose a password" required>
+            </div>
+            <button type="submit" class="btn"><i class="fas fa-user-check"></i> Register</button>
+        </form>
+        <div class="link">
+            Already have an account? <a href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+</body>
+</html>
